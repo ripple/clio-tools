@@ -1,0 +1,12 @@
+*clio*.log
+/build*/
+.devcontainer
+.build
+.cache
+.vscode
+.python-version
+.DS_Store
+.sanitizer-report
+CMakeUserPresets.json
+config.json
+src/util/build/Build.cpp
