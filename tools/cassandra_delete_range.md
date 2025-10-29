@@ -1,6 +1,7 @@
 ### `cassandra_delete_range`
 
-This tool allows you to delete data from specific ranges in Cassandra tables.
+This tool allows you to delete data from specific ledger ranges in Cassandra tables.
+It includes features for resuming interrupted deletions and skipping specific tables.
 
 #### Steps to use
 
@@ -11,17 +12,37 @@ First run the Following to confirm that you can connect to your database and the
 ```bash
 go run cassandra_delete_range.go get-ledger-range --keyspace "<keyspace_name>" --username "<username>" --password "<password>" --hosts "<host1,host2,...>"
 ```
+This will display the available ledger ranges in your Cassandra keyspace.
 
-2. Use the following flags to delete data before or after a specific ledger index:
+2. **Delete data before or after a specific ledger index:**
+Use the following flags to specify the range of data you want to delete:
+
 ```bash
 --delete-before <ledger_index>
 --delete-after <ledger_index>
 ```
 
-Simply replace get-ledger-range with the above command. The go tool will start running. Please note to double check the range you need to delete as there is no redo function.
+Simply replace get-ledger-range with one of the above flags.
+The tool will begin deletion based on the specified range.
 
-If the deletion tool breaks or somehow is disruptted in the middle of the deletion, this tool has a checkpoint and continue function. 
-Make sure to rerun the same command but simply add a "--resume" at the end.
+⚠️ Note: Double-check the range before running this command — there is no undo.
 
-3. For this tool, you can also specify tables you would like to skip in deletion. Please run go run cassandra_delete_range.go --help to see the option flags.
+If the deletion process is interrupted, the tool supports a checkpoint and resume feature.
+To continue from the last checkpoint, rerun the same command with the --resume flag.
 
+Example:
+```bash
+go run cassandra_delete_range.go --delete-before 70000000 --resume \
+  --keyspace "<keyspace_name>" \
+  --username "<username>" \
+  --password "<password>" \
+  --hosts "<host1,host2,...>"
+  ```
+
+3. **Skip specific tables**
+
+You can choose to skip certain tables during deletion.
+Run the following command to see all available options:
+```bash
+go run cassandra_delete_range.go --help
+  ```
