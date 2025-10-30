@@ -87,12 +87,6 @@ endif ()
 
 include(cmake/SHAMap.cmake)
 
-# Generate `docs` target for doxygen documentation if enabled Note: use `make docs` to generate the documentation
-if (docs)
-  add_subdirectory(docs)
-endif ()
-
-include(install/install)
 if (packaging)
   include(cmake/packaging.cmake) # This file exists only in build runner
 endif ()
