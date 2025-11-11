@@ -7,6 +7,9 @@ This Go tool validates data integrity across different Cassandra tables used by 
 `db_checker` supports validation of transactions, objects, diffs, and ledger hashes across a specified ledger range.  
 It connects to either **ScyllaDB** or **AWS Keyspaces** and checks for inconsistencies or missing data.
 
+## Dependencies
+This tool requires clio_etl to be built.
+
 ## Usage
 
 ```bash
