@@ -17,18 +17,20 @@ It connects to either **ScyllaDB** or **AWS Keyspaces** and checks for inconsist
   --fromLedgerIdx <start> --toLedgerIdx <end>
 ```
 
-Common Flags
-Flag	Description
---tx	Validate transactions table
---objects	Validate objects table
---diff	Validate diff table
---ledgerHash	Validate ledger_hashes table
---ledgerHashFix	Fix missing or mismatched ledger hashes
---aws-keyspaces	Enable AWS Keyspaces mode (requires --cert-path)
---step	Number of transactions to check concurrently
---fromLedgerIdx, --toLedgerIdx	Ledger range to validate
+### Common Flags
 
-Run with --help to see all options.
+| Flag | Description |
+|------|--------------|
+| `--tx` | Validate transactions table |
+| `--objects` | Validate objects table |
+| `--diff` | Validate diff table |
+| `--ledgerHash` | Validate `ledger_hashes` table |
+| `--ledgerHashFix` | Fix missing or mismatched ledger hashes |
+| `--aws-keyspaces` | Enable AWS Keyspaces mode (requires `--cert-path`) |
+| `--step` | Number of transactions to check concurrently |
+| `--fromLedgerIdx`, `--toLedgerIdx` | Ledger range to validate |
+
+Run with `--help` to see all options.
 
 Examples
 Check Transactions
