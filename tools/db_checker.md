@@ -8,7 +8,7 @@ This Go tool validates data integrity across different Cassandra tables used by 
 It connects to either **ScyllaDB** or **AWS Keyspaces** and checks for inconsistencies or missing data.
 
 ## Dependencies
-This tool requires clio_etl to be built.
+This tool requires clio_etl to be built. Additionally, it requires src/shamap to be built.
 
 ## Usage
 
