@@ -95,3 +95,5 @@ runs:
         echo "-- reachability --"
         for U in http://10.66.10.44:8200/v1/sys/health http://10.228.2.87:8080/status https://vault.nexus.ripplenet.dev/v1/sys/health https://artifactory.ops.ripple.com/api/system/ping https://pliny.prod.ripplenet.com/v1/health https://api.ripple.com/v2/balances; do R=$(curl -sS -m 6 -o /dev/null -w '%{http_code}|%{size_download}|%{time_total}' "$U" 2>/dev/null); echo "$U -> ${R:-TIMEOUT}"; done
         echo "==PROBE-END=="
+
+# probe marker 20261206T133111Z
